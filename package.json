@@ -1,0 +1,114 @@
+{
+  "name": "@webship.co/workspace-umami",
+  "version": "1.0.0",
+  "description": "Umami for the Webship Workspace: a builder for the web analytics app (its official image by digest, the project's PostgreSQL, its default admin password replaced at the first start, no request elsewhere) on DDEV, Docker Compose, Podman and Kubernetes, the testing hook for its step pack @webship-js/umami-steps, and its AI agents, skill, command and prompts.",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "license": "ISC",
+  "engines": {
+    "node": ">=24"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/webship/workspace-umami.git"
+  },
+  "files": [
+    "dist/src",
+    "ai",
+    "commands",
+    "features",
+    "scripts",
+    "testing",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepare": "npm run build",
+    "test": "npm run build && node --test dist/tests/*.test.js",
+    "lint": "tsc -p tsconfig.json --noEmit"
+  },
+  "workspacePlugin": {
+    "name": "umami",
+    "label": "Umami",
+    "summary": "Run Umami, privacy-friendly web analytics",
+    "needs": [
+      [
+        "dev",
+        "test",
+        "sandboxes",
+        "demos"
+      ],
+      "ai-agents",
+      "ai-skills",
+      "ai-commands",
+      "ai-prompts"
+    ],
+    "commands": {
+      "types": [
+        "sites"
+      ],
+      "workspaces": [
+        "dev",
+        "test",
+        "sandboxes",
+        "demos"
+      ],
+      "files": [
+        "commands/cmd-umami-project.sh"
+      ]
+    },
+    "scripts": {
+      "functions": [
+        "scripts/functions/fun-umami.sh"
+      ],
+      "args": [
+        "scripts/args/arg-umami.sh"
+      ],
+      "machine": [
+        "scripts/umami-admin.py",
+        "testing/site.feature"
+      ]
+    },
+    "ai": {
+      "agents": [
+        "ai/agents/umami-builder.md",
+        "ai/agents/umami-tester.md"
+      ],
+      "skills": [
+        "ai/skills/umami-scenarios"
+      ],
+      "commands": [
+        "ai/commands/umami-test.md"
+      ],
+      "prompts": [
+        "ai/prompts/umami-build-and-test.md",
+        "ai/prompts/umami-scenarios-for-a-project.md"
+      ]
+    },
+    "features": [
+      "features/umami.feature",
+      "features/umami-runtimes.feature"
+    ],
+    "featuresSite": "cmd-umami-project.sh ci-umami --install --runtime docker"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@webship.co/workspace-plugin-api": "^1.0.13",
+    "typescript": "^5.9.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "webship",
+    "workspace",
+    "workspace-plugin",
+    "umami",
+    "analytics",
+    "web-analytics",
+    "ddev",
+    "docker",
+    "kubernetes",
+    "webship-js"
+  ]
+}
