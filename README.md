@@ -131,10 +131,14 @@ path of the project's password file (read at the run, never written into `cucumb
 
 | Runtime | The address | Proven with this builder |
 | --- | --- | --- |
-| DDEV (the default) | `https://<name>.ddev.site` | (filled in by the proofs) |
-| Docker Compose (`--runtime docker`) | `http://127.0.0.1:<port>` | (filled in by the proofs) |
-| Podman (`--runtime podman`) | `http://127.0.0.1:<port>` | (filled in by the proofs) |
-| Kubernetes (`--runtime kubernetes`) | `http://<node address>:<NodePort>` | (filled in by the proofs) |
+| DDEV (the default) | `https://<name>.ddev.site` | Yes: built from nothing with `--install` in 36 s (the default admin password replaced through the API); the step pack 5/5 (`not @demo`); the testing hook, its first feature 2/2 twice (the sign-in kept safe on https); the viewer made and removed; a backup with the core's PostgreSQL dump; a stop (10.7 s) and start (28 s), the admin signing in after it. memory.peak: Umami 373 MiB of 768 MiB, PostgreSQL 99 MiB of 384 MiB, DDEV's web 512 MiB of 512 MiB (its page cache: 53 MiB in use, no OOM) |
+| Docker Compose (`--runtime docker`) | `http://127.0.0.1:<port>` | Yes: the default password replaced, the step pack 5/5, the viewer made and removed, a backup restored (the admin signs in after it), a stop (0.5 s); memory.peak: Umami 337 MiB of 768 MiB, PostgreSQL 117 MiB of 384 MiB, the mail catcher 42 MiB of 128 MiB |
+| Podman (`--runtime podman`) | `http://127.0.0.1:<port>` | Yes: the same; a stop in 1.1 s; memory.peak: Umami 388 MiB of 768 MiB, PostgreSQL 154 MiB of 384 MiB, the mail catcher 36 MiB of 128 MiB |
+| Kubernetes (`--runtime kubernetes`) | `http://<node address>:<NodePort>` | Yes (kind, its node capped at 3500 MB): the same, no error of the browser and none in the app's log; memory.peak: Umami 451 MiB of 768 MiB, PostgreSQL 149 MiB of 384 MiB, the mail catcher 34 MiB of 128 MiB |
+
+Each proof ran Umami 3.5.1 on core 1.0.67, the step pack's `not @demo` lane (the admin's session and its token, a wrong
+password, a view-only user, a website added, renamed and deleted, page views sent and counted) from this machine
+against the project's address, with no request outside it and no OOM kill (`journalctl -k`) in any.
 
 Lando and Docksal are runtimes of the workspace too, not proven with this builder yet: it says so and stops, before
 anything is made.
