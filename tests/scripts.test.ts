@@ -126,7 +126,7 @@ test('a new project on DDEV: Umami as a service of the project, DDEV\'s PostgreS
   assert.ok(!r.calls.includes(password) && !r.stdout.includes(password) && !r.calls.includes(secret), 'no secret on a command line or in the output');
   assert.strictEqual(fs.readFileSync(`${r.dir}/calls.log.input`, 'utf8'), password, 'the new admin password is the script\'s input');
   const env = fs.readFileSync(path.join(own, 'umami.env'), 'utf8').split('\n');
-  for (const line of ['DATABASE_URL=postgresql://db:db@db:5432/db', 'PORT=3000', 'DISABLE_TELEMETRY=1', 'DISABLE_UPDATES=1', 'FAVICON_URL=/favicon.ico']) assert.ok(env.includes(line), line);
+  for (const line of ['DATABASE_URL=postgresql://db:db@db:5432/db', 'PORT=3000', 'DISABLE_TELEMETRY=1', 'DISABLE_UPDATES=1', 'FAVICON_URL=/favicon-32x32.png']) assert.ok(env.includes(line), line);
   const compose = fs.readFileSync(path.join(dir, '.ddev', 'docker-compose.umami.yaml'), 'utf8');
   assert.ok(compose.includes(`image: ${IMAGE}`));
   assert.match(compose, /env_file:\n {6}- \.\.\/\.webship-umami\/umami\.env/);

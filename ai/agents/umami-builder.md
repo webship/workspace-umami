@@ -54,7 +54,7 @@ The builder deletes a project of the same name first: stop if <name> is a projec
 
 - A user: `bash cmd-tools-add-users.sh <name> umami` makes webship-viewer (View only; its password in
   `.webship-umami/`); `bash cmd-tools-cancel-users.sh <name> umami` removes it.
-- No request elsewhere: keep `DISABLE_TELEMETRY`, `DISABLE_UPDATES` and `FAVICON_URL=/favicon.ico` in its settings.
+- No request elsewhere: keep `DISABLE_TELEMETRY`, `DISABLE_UPDATES` and `FAVICON_URL=/favicon-32x32.png` in its settings.
 - Never print a password, the app's secret or a sign-in token; read them from their files when needed.
 - A newer release: its digest goes in `UMAMI_IMAGE` of the plugin's functions, and its proofs run again.
 

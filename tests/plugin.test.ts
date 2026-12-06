@@ -54,7 +54,7 @@ test('the functions carry the names the core\'s tools look for, and run the offi
   }
   assert.match(src, /^readonly UMAMI_IMAGE='ghcr\.io\/umami-software\/umami@sha256:3a7d6bc4a873db874c0674fd38cddb2507d416dc7beccacd19e2d196d02222a0';/m, '3.5.1 from GHCR, by digest');
   assert.match(src, /^readonly UMAMI_DATABASE='postgres:17';$/m, 'the project\'s PostgreSQL 17');
-  assert.match(src, /echo "FAVICON_URL=\/favicon\.ico"/, 'the websites\' icons from the app itself');
+  assert.match(src, /echo "FAVICON_URL=\/favicon-32x32\.png"/, 'the websites\' icons from the app itself');
   assert.match(src, /echo "DISABLE_TELEMETRY=1"/);
   assert.doesNotMatch(src, /:latest\b|@latest\b/, 'nothing is taken at latest');
   assert.match(src, /^readonly UMAMI_STEPS_VERSION='\^2\.0\.\d+';$/m, 'the testing setup takes the pack\'s release line');

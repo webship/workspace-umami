@@ -14,5 +14,6 @@ Feature: The project's Umami
   Scenario: A website added and counted
     Given I am signed in to the web analytics as its admin
     When I add the website "First Site" for the domain "first.example"
-    And I send page views of "/" and "/about" to the website "First Site"
+    Then the website "First Site" should show its icon
+    When I send page views of "/" and "/about" to the website "First Site"
     Then the website "First Site" should count 2 views

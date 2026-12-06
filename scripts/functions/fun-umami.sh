@@ -15,7 +15,7 @@
 # The app seeds its admin as admin / umami. At the first start the plugin replaces that password through the app's own
 # API, from this machine (umami-admin.py, Python's standard library), with the one in .webship-umami/admin-password
 # (0600), read on the script's input, never on a command line: the default never stays. Its telemetry and update check
-# are off, and its websites' icons come from the app itself (FAVICON_URL), so it makes no request elsewhere.
+# are off, and its websites' icons come from the app itself (FAVICON_URL, its PNG icon), so it makes no request elsewhere.
 #
 # The project's folder: .webship-umami/ (0700): umami.env (0600: the app's settings and secret), admin-password (0600),
 # umami-admin.py, line.
@@ -89,10 +89,11 @@ function umami_write_env() {
       echo "APP_SECRET=$(cat "${own}/app-secret")"
       echo "TWO_FACTOR_ENCRYPTION_KEY=$(cat "${own}/two-factor-key")"
       echo "PORT=${UMAMI_PORT}"
-      # No request elsewhere: no telemetry, no update check, and the websites' icons from the app itself.
+      # No request elsewhere: no telemetry, no update check, and the websites' icons from the app itself: its PNG icon,
+      # which a browser draws (an image of its /favicon.ico drew nothing in Chromium: a broken icon).
       echo "DISABLE_TELEMETRY=1"
       echo "DISABLE_UPDATES=1"
-      echo "FAVICON_URL=/favicon.ico"
+      echo "FAVICON_URL=/favicon-32x32.png"
     } > "${own}/umami.env"
   ) ;
 }

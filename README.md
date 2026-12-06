@@ -21,8 +21,9 @@ workspace folder of its kind.
   password through the app's own API with the one in `.webship-umami/admin-password` (0600), read on the script's input,
   never on a command line; a build that cannot replace it stops and says not to leave the project running.
 - **No request elsewhere.** Its telemetry and update check are off (`DISABLE_TELEMETRY`, `DISABLE_UPDATES`), and the
-  icons of its websites come from the app itself (`FAVICON_URL=/favicon.ico`): by default it loads each website's icon
-  from a favicon service elsewhere.
+  icons of its websites come from the app itself (`FAVICON_URL=/favicon-32x32.png`): by default it loads each website's
+  icon from a favicon service elsewhere. Its PNG icon, not `/favicon.ico`: an image of that exact address drew nothing
+  in Chromium (a broken icon beside each website). The first feature checks the icon is drawn and is the app's own.
 - **Every container capped** through the core's runtime layer: Umami 768 MB, PostgreSQL 384 MB, and DDEV's web container
   512 MB on DDEV or the stack's mail catcher 128 MB elsewhere.
 - **On DDEV,** Umami runs as a service of the project (`.ddev/docker-compose.umami.yaml`), and DDEV's nginx sends the

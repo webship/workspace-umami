@@ -40,7 +40,7 @@ step, a test run and its failures), read the book *Automated Functional Testing 
 
 ## The phrases
 
-20 step definitions; each has five examples in its JSDoc block.
+21 step definitions; each has five examples in its JSDoc block.
 
 ### `umami-session.steps.js` (10)
 
@@ -55,11 +55,12 @@ step, a test run and its failures), read the book *Automated Functional Testing 
 - `Then the web analytics should offer "<button>"` / `should not offer`
 - `Then the web analytics should make no outside requests`
 
-### `umami-websites.steps.js` (10)
+### `umami-websites.steps.js` (11)
 
 - `When I add the website "<name>" for the domain "<domain>"`
 - `Then the web analytics should list the website "<name>"` / `should not list`
 - `When I change the name of the website "<name>" to "<new>"` (or `the domain`)
+- `Then the website "<name>" should show its icon` (drawn, and from the app itself)
 - `Then the tracking code of the website "<name>" should load the tracker`
 - `When I delete the website "<name>"`
 - `When I send page views of "<path>" and "<path>" to the website "<name>"`

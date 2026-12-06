@@ -6,7 +6,8 @@ Feature: A website added and counted
   Scenario: Page views sent to a new website are counted
     Given I am signed in to the web analytics as its admin
     When I add the website "Seed Swap" for the domain "seeds.example"
-    Then the tracking code of the website "Seed Swap" should load the tracker
+    Then the website "Seed Swap" should show its icon
+    And the tracking code of the website "Seed Swap" should load the tracker
     When I send page views of "/", "/swaps" and "/swaps" to the website "Seed Swap"
     Then the website "Seed Swap" should count 3 views
     And the pages of the website "Seed Swap" should list "/swaps" with 2 visitors
