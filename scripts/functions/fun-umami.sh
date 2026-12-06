@@ -120,12 +120,15 @@ function umami_write_ddev_config() {
     echo "  umami:"
     echo "    container_name: ddev-\${DDEV_SITENAME}-umami"
     echo "    image: ${UMAMI_IMAGE}"
-    echo "    restart: \"no\""
+    # Its start checks the database at once and stops when it does not answer yet: it waits for DDEV's database to be
+    # healthy, and starts again on a failure (a few times), so the project's address always has it behind it.
+    echo "    restart: on-failure:5"
     echo "    init: true"
     echo "    env_file:"
     echo "      - ../${UMAMI_OWN}/umami.env"
     echo "    depends_on:"
-    echo "      - db"
+    echo "      db:"
+    echo "        condition: service_healthy"
     echo "    labels:"
     echo "      com.ddev.site-name: \${DDEV_SITENAME}"
     echo "      com.ddev.approot: \${DDEV_APPROOT}"

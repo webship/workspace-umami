@@ -130,6 +130,8 @@ test('a new project on DDEV: Umami as a service of the project, DDEV\'s PostgreS
   const compose = fs.readFileSync(path.join(dir, '.ddev', 'docker-compose.umami.yaml'), 'utf8');
   assert.ok(compose.includes(`image: ${IMAGE}`));
   assert.match(compose, /env_file:\n {6}- \.\.\/\.webship-umami\/umami\.env/);
+  assert.match(compose, /depends_on:\n {6}db:\n {8}condition: service_healthy/, 'it starts once the database answers');
+  assert.match(compose, /restart: on-failure:5/);
   const nginx = fs.readFileSync(path.join(dir, '.ddev', 'nginx_full', 'nginx-site.conf'), 'utf8');
   assert.match(nginx, /proxy_pass http:\/\/umami:3000;/);
   assert.doesNotMatch(nginx, /ddev-generated/);
