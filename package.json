@@ -1,6 +1,6 @@
 {
   "name": "@webship.co/workspace-umami",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Umami for the Webship Workspace: a builder for the web analytics app (its official image by digest, the project's PostgreSQL, its default admin password replaced at the first start, no request elsewhere) on DDEV, Docker Compose, Podman and Kubernetes, the testing hook for its step pack @webship-js/umami-steps, and its AI agents, skill, command and prompts.",
   "main": "dist/src/index.js",
   "types": "dist/src/index.d.ts",
