@@ -1,0 +1,10 @@
+[
+  "--install` from a sites folder (dev, test, sandboxes, demos), at",
+  ".ddev.site. The app seeds its admin as admin / umami: the builder replaces that default password at the first start with",
+  "` sets up webship-js with the step pack @webship-js/umami-steps: its steps",
+  "password in .webship-umami/). `bash cmd-tools-testing.sh",
+  "project's PostgreSQL 17, with `bash cmd-umami-project.sh",
+  "the one in",
+  "the row's Backup and Restore dump and load it. `bash cmd-tools-add-users.sh",
+  "umami` makes the user webship-viewer (View only; its"
+]
