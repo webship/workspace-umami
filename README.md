@@ -2,6 +2,10 @@
 
 # @webship.co/workspace-umami
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship.co/workspace-umami) · [GitHub](https://github.com/webship/workspace-umami) · [Issues](https://github.com/webship/workspace-umami/issues) · [Releases](https://github.com/webship/workspace-umami/releases) · [Docs](https://webship.co/docs/webship-workspace/1.0.x/plugins/umami) · [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x)
+<!-- links:end -->
+
 Umami for the [Webship Workspace](https://github.com/webship/workspace) dashboard: a builder that runs Umami
 (privacy-friendly web analytics) from its official image, with the project's PostgreSQL; the
 [step pack for Umami](https://github.com/webship/umami-steps) wired into the testing setup of such a project; and its AI
@@ -51,7 +55,7 @@ read its digest (`docker buildx imagetools inspect ghcr.io/umami-software/umami:
 Umami is MIT. The plugin carries no code of it: the image comes from GHCR, and the plugin's own script only talks to
 its API.
 
-## Use it
+## Install
 
 ```bash
 cd ~/workspace
@@ -60,6 +64,8 @@ bash core/scripts/plugins.sh --activate umami --with-needs    # plugins.umami in
 bash core/scripts/plugins.sh --install umami                  # the builder, functions, args, AI items
 bash core/scripts/plugins.sh --configure umami                # nothing to configure: it has no settings file
 ```
+
+Or the same steps with the core's command line, from the workspace: `webship-workspace plugin require umami --with-needs`, then `plugin activate`, `plugin install` (and `plugin configure`) with the same name.
 
 The same four steps are buttons on the dashboard's **Settings → Plugins** page.
 
@@ -95,6 +101,14 @@ Everything else Umami does runs in its containers, through the container tool th
 | `ai/` | The agents, the skill, the command and the prompts |
 | `src/index.ts` | `register(api)`: what the assistant is told about Umami here |
 | `features/umami.feature`, `features/umami-runtimes.feature` | Scenarios for the dashboard's own browser suite |
+
+## Users and roles
+
+None yet: the plugin makes no test account today.
+
+More roles: planned (`admin`, `viewer`).
+
+Roles as Umami documents them: https://docs.umami.is/docs/add-a-user
 
 ## The commands
 
